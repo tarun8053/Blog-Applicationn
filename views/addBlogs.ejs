@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Blog | Blogify</title>
+  <link rel="stylesheet" href="/css/header.css">
+</head>
+<body>
+
+  <%- include('partials/header/index') %>
+
+  <!-- BLOG CONTAINER -->
+  <div style="
+    max-width: 620px;
+    margin: 60px auto;
+    background: linear-gradient(180deg, #1b1b1b, #141414);
+    padding: 36px 34px;
+    border-radius: 14px;
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color: #e6e6e6;
+    border: 1px solid #2a2a2a;
+  ">
+
+    <h2 style="
+      text-align: center;
+      margin-bottom: 28px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #00d4ff;
+    ">
+      Add New Blog
+    </h2>
+
+    <form action="/blog" method="POST" enctype="multipart/form-data">
+
+      <!-- TITLE -->
+      <div style="margin-bottom: 18px;">
+        <label style="font-size: 14px; color: #bdbdbd;">Title</label><br>
+        <input 
+          type="text"
+          name="title"
+          required
+          style="
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            background-color: #1f1f1f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+          "
+        >
+      </div>
+
+      <!-- BODY -->
+      <div style="margin-bottom: 18px;">
+        <label style="font-size: 14px; color: #bdbdbd;">Body</label><br>
+        <textarea 
+          name="body"
+          rows="7"
+          required
+          style="
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            background-color: #1f1f1f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            resize: vertical;
+          "
+        ></textarea>
+      </div>
+
+      <!-- COVER IMAGE -->
+      <div style="margin-bottom: 22px;">
+        <label style="font-size: 14px; color: #bdbdbd;">Cover Image URL</label><br>
+        <input 
+          type="file"
+          name="coverImageURL"
+          style="
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            background-color: #1f1f1f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+          "
+        >
+      </div>
+      
+
+      
+      <!-- SUBMIT -->
+      <button 
+        type="submit"
+        style="
+          width: 100%;
+          padding: 12px;
+          background: linear-gradient(135deg, #00d4ff, #00a3cc);
+          color: #000;
+          border: none;
+          border-radius: 10px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+        "
+      >
+        Publish Blog
+      </button>
+
+    </form>
+  </div>
+
+</body>
+</html>

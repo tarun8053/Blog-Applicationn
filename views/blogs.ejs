@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= blogs.title %> | Blogify</title>
+
+  <!-- HEADER CSS -->
+  <link rel="stylesheet" href="/css/header.css">
+
+  <!-- PAGE STYLE (scoped, header-safe) -->
+  <style>
+    body {
+      background-color: #121212;
+      color: #e6e6e6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .blog-read {
+      background: linear-gradient(180deg, #1b1b1b, #141414);
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 30px 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .blog-title {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #00d4ff;
+    }
+
+    .blog-meta {
+      font-size: 13px;
+      color: #9a9a9a;
+      margin-bottom: 22px;
+    }
+
+    .blog-image {
+      width: 100%;
+      height: 380px;
+      background-color: #222;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .blog-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .blog-body {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #d1d1d1;
+      white-space: pre-line;
+    }
+    .userprofile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userprofile img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.comment-container {
+  margin-top: 40px;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 25px;
+}
+
+.comment-title {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #00d4ff;
+}
+
+.comment-form textarea {
+  width: 100%;
+  min-height: 90px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 12px;
+  color: #e6e6e6;
+  resize: none;
+}
+
+.comment-form button {
+  margin-top: 10px;
+  background: #00d4ff;
+  color: #000;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.comment-list {
+  margin-top: 25px;
+}
+
+.comment {
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.comment-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.comment-user img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-text {
+  font-size: 14px;
+  color: #d1d1d1;
+}
+
+.comment-date {
+  font-size: 11px;
+  color: #8a8a8a;
+}
+
+.comment-display {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.comment-display img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00d4ff33;
+}
+
+.comment-display pre {
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #d1d1d1;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-left: 52px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Username */
+.comment-display > * {
+  display: block;
+}
+
+.comment-display {
+  position: relative;
+}
+
+.comment-display img + text {
+  font-weight: 500;
+}
+
+/* Name styling */
+.comment-display span,
+.comment-display b {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e6e6e6;
+  margin-left: 10px;
+}
+
+.login-note,
+.no-comment {
+  font-size: 14px;
+  color: #9a9a9a;
+}
+
+
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      color: #00d4ff;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include('partials/header/index') %>
+
+  <div class="container">
+
+    <div class="blog-read">
+
+      <!-- TITLE -->
+      <div class="blog-title">
+        <%= blogs.title %>
+      </div>
+
+      <!-- META -->
+      <div class="blog-meta">
+        Published on <%= new Date(blogs.createdAt).toDateString() %>
+      </div>
+
+      <!-- IMAGE -->
+      <% if (blogs.coverImageURL) { %>
+        <div class="blog-image">
+          <img src="<%= blogs.coverImageURL %>" alt="Blog Cover">
+        </div>
+      <% } %>
+
+      <!-- BODY -->
+      <div class="blog-body">
+        <%= blogs.body %>
+      </div>
+
+      <div class="userprofile" style="margin: 20px;">
+        <img src="<%= blogs.createdBy.profileImageUrl %>" width="50px"><%= blogs.createdBy.fullname %>
+      
+      </div>
+
+
+      <!-- Comment -->
+       <h2 style="margin: 16px;">Comment <%= (comments.length) %></h2>
+      <% if (locals.user) { %>
+
+        <form 
+          action="/blog/comment/<%= blogs._id %>" 
+          method="POST" 
+          class="comment-form"
+        >
+          <textarea 
+            name="content" 
+            placeholder="Write your comment..."
+            required
+          ></textarea>
+
+    <button type="submit">Post Comment</button>
+  </form>
+
+     
+       
+      <% } %>
+
+      <!-- display comment -->
+       <div class="comment-display">
+      <% comments.forEach(comment => { %>
+        <img src="<%= comment.createdBy.profileImageUrl %>" width="50px"><%= comment.createdBy.fullname %>
+        <pre><%= comment.content %></pre>
+      <% }) %>
+     </div>
+      <!-- BACK -->
+      <a href="/" class="back-link">← Back to Blogs</a>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
